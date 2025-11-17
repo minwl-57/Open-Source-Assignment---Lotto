@@ -1,0 +1,18 @@
+<h1>당첨 확인</h1>
+<p>구매 시 입력한 이름과 PIN 4자리를 입력하세요.</p>
+
+<form action="{% url 'lotto:results' %}" method="post">
+    {% csrf_token %}
+    <div>
+        <label for="buyer_name">구매자 이름:</label>
+        <input type="text" id="buyer_name" name="buyer_name" required>
+    </div>
+    <div>
+        <label for="pin">PIN (4자리 숫자):</label>
+        <input type="password" id="pin" name="pin" maxlength="4" required>
+    </div>
+    <button type="submit">당첨 결과 확인</button>
+</form>
+
+<br>
+<a href="{% url 'lotto:index' %}">메인으로 돌아가기</a>

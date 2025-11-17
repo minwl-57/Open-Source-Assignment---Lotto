@@ -1,0 +1,34 @@
+<h1>{{ buyer_name }} (PIN: ****) 님의 당첨 결과</h1>
+
+<h3>{{ draw_number }}회차 당첨 번호</h3>
+{% if winning_numbers %}
+    <p>
+        {{ winning_numbers.number1 }}, {{ winning_numbers.number2 }}, {{ winning_numbers.number3 }}, 
+        {{ winning_numbers.number4 }}, {{ winning_numbers.number5 }}, {{ winning_numbers.number6 }}
+        <strong>+ 보너스: {{ winning_numbers.bonus_number }}</strong>
+    </p>
+{% else %}
+    <p>아직 추첨이 진행되지 않았습니다.</p>
+{% endif %}
+
+<hr>
+<h3>내 구매 티켓 ({{ draw_number }}회차)</h3>
+<ul>
+    {% for ticket, match_count, rank in my_tickets_results %}
+        <li>
+            <strong>번호:</strong> 
+            {{ ticket.number1 }}, {{ ticket.number2 }}, {{ ticket.number3 }}, 
+            {{ ticket.number4 }}, {{ ticket.number5 }}, {{ ticket.number6 }}
+            <br>
+            <strong>결과: {{ match_count }} ({{ rank }})</strong>
+        </li>
+        <br>
+    {% empty %}
+        <li>구매한 티켓이 없습니다.</li>
+    {% endfor %}
+</ul>
+
+<br>
+<a href="{% url 'lotto:check' %}">다른 이름으로 확인하기</a>
+<br>
+<a href="{% url 'lotto:index' %}">메인 페이지로 돌아가기</a>

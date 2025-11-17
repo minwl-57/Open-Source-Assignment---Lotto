@@ -1,0 +1,15 @@
+<h1>구매 완료!</h1>
+    
+    <h3>{{ ticket.buyer_name }} (PIN: ****) 님의 {{ ticket.draw }}회차 티켓</h3>
+    
+    <p>구매가 성공적으로 완료되었습니다. 구매하신 번호는 다음과 같습니다.</p>
+    
+    <h2 style="color: blue;">
+        {{ ticket.number1 }}, {{ ticket.number2 }}, {{ ticket.number3 }}, 
+        {{ ticket.number4 }}, {{ ticket.number5 }}, {{ ticket.number6 }}
+    </h2>
+    
+    <br>
+    <a href="{% url 'lotto:purchase' %}">추가로 구매하기</a>
+    <br>
+    <a href="{% url 'lotto:index' %}">메인 페이지로 돌아가기</a>

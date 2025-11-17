@@ -1,0 +1,27 @@
+<h1>관리자용 판매 실적</h1>
+
+<h3>전체 구매 내역 (최신순)</h3>
+
+<ul>
+    {% for ticket in all_tickets %}
+        <li>
+            ({{ ticket.draw }}회차) <strong>{{ ticket.buyer_name }}</strong> (PIN: {{ ticket.pin }})
+            <br>
+            &nbsp;&nbsp; L 번호: {{ ticket.number1 }}, {{ ticket.number2 }}, {{ ticket.number3 }}, 
+            {{ ticket.number4 }}, {{ ticket.number5 }}, {{ ticket.number6 }}
+            <br>
+            &nbsp;&nbsp; L 구매일: {{ ticket.created_at }}
+        </li>
+        <br>
+    {% empty %}
+        <li>아직 구매한 티켓이 없습니다.</li>
+    {% endfor %}
+</ul>
+
+<hr>
+<a href="{% url 'lotto:draw' %}">로또 추첨하기</a>
+<br>
+<a href="{% url 'lotto:winner_report' %}">당첨자 목록 보기</a>
+<br>
+<br>
+<a href="{% url 'lotto:index' %}">메인으로 돌아가기</a>

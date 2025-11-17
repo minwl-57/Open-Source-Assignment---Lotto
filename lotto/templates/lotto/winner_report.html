@@ -1,0 +1,27 @@
+<h1>관리자용 {{ draw_number }}회차 당첨자 확인</h1>
+
+{% if error_message %}
+    <p style="color: red;"><strong>{{ error_message }}</strong></p>
+{% else %}
+    <ul>
+        {% for ticket, rank in winners_list %}
+            <li>
+                <strong>{{ rank }}</strong> - <strong>{{ ticket.buyer_name }}</strong> (PIN: {{ ticket.pin }})
+                <br>
+                &nbsp;&nbsp; L 번호: {{ ticket.number1 }}, {{ ticket.number2 }}, {{ ticket.number3 }}, 
+                {{ ticket.number4 }}, {{ ticket.number5 }}, {{ ticket.number6 }}
+            </li>
+            <br>
+        {% empty %}
+            <li>당첨자가 없습니다.</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+<hr>
+<a href="{% url 'lotto:draw' %}">로또 추첨하기</a>
+<br>
+<a href="{% url 'lotto:sales_report' %}">전체 판매 실적 보기</a>
+<br>
+<br>
+<a href="{% url 'lotto:index' %}">메인으로 돌아가기</a>
